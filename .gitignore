@@ -1,0 +1,16 @@
+__pycache__/
+*.py[cod]
+*.so
+*.egg-info/
+build/
+dist/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+checkpoints/
+*.pt
+blocade_rl/**/__pycache__/
+tests/__pycache__/
+.coverage
+htmlcov/
+.DS_Store
