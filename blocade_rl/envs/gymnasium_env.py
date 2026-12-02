@@ -80,6 +80,11 @@ class BlocadeGymEnv(gym.Env):
         self._episode_steps = 0
 
     # ------------------------------------------------------------------
+    def _opponent_action(self) -> int:
+        if hasattr(self.opponent, "select_action"):
+            return int(self.opponent.select_action(self.engine))
+        return int(self.opponent(self.engine))
+
     def _potential(self) -> float:
         st = self.engine.state
         pf = self.engine.pf
@@ -153,7 +158,7 @@ class BlocadeGymEnv(gym.Env):
         reward = float(reward)
 
         if not done:
-            opponent_action = self.opponent.select_action(self.engine)
+            opponent_action = self._opponent_action()
             _, opp_reward, done, _ = self.engine.step_canonical(int(opponent_action))
             if opp_reward:
                 reward = -float(opp_reward)
